@@ -1,0 +1,11 @@
+bin/
+obj/
+.dart_tool/
+pubspec.lock
+.publisher/
+TestResults/
+*.log
+*.pem
+*.pfx
+*.key
+*.tgz

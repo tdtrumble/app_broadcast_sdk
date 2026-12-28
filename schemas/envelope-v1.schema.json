@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:app-broadcast:envelope:1",
+  "title": "App Broadcast v1 wire envelope",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 262144
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{512}$"
+    }
+  },
+  "required": [
+    "payload",
+    "signature"
+  ]
+}

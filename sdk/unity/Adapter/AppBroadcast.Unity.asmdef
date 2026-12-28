@@ -1,0 +1,6 @@
+{
+  "name": "AppBroadcast.Unity",
+  "references": [
+    "AppBroadcast.Core"
+  ]
+}

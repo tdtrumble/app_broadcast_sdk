@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Broadcast Publisher</title><link rel="stylesheet" href="/desktop.css">
+  <script type="module" src="/ui.mjs"></script>
+</head>
+<body>
+  <header><h1>App Broadcast Publisher</h1><p id="status" role="status"></p></header>
+  <main>
+    <section aria-labelledby="content-label">
+      <h2 id="content-label">Content</h2>
+      <label>App <select id="app"><option>mewjong</option><option>ora</option><option>swisher</option></select></label>
+      <button id="open">Open local content</button><button id="read-draft">Open draft</button><button id="save-draft">Save draft</button>
+      <div class="grid" id="release-fields"></div>
+      <label>Release metadata, flags and links <textarea id="metadata" rows="7" spellcheck="false"></textarea></label>
+      <label>Announcement <select id="announcements"></select></label>
+      <button id="create">Create</button><button id="duplicate">Duplicate</button><button id="disable">Disable</button><button id="delete">Delete</button>
+      <fieldset id="details">
+        <legend>Announcement details</legend>
+        <div class="grid" id="notice-fields"></div>
+        <label>Plain text body <textarea id="body" rows="4"></textarea></label>
+        <label>Additional settings (JSON) <textarea id="extra" rows="6" spellcheck="false"></textarea></label>
+        <label>Pick PNG <input id="image" type="file" accept="image/png"></label>
+        <button id="remove-image">Remove image</button><img id="thumbnail" alt="Attached PNG preview" hidden>
+      </fieldset>
+    </section>
+    <section aria-labelledby="simulation-label">
+      <h2 id="simulation-label">Simulate delivery</h2>
+      <div class="grid" id="simulation-fields"></div>
+      <label>Local history (JSON) <textarea id="history" rows="4" spellcheck="false">{}</textarea></label>
+      <button id="preview">Validate and preview</button>
+      <div id="results" aria-live="polite"></div>
+      <h2>Publish</h2>
+      <button id="review">Review signed changes</button><button id="publish" disabled>Write signed release</button>
+      <pre id="diff" hidden></pre>
+      <label>Commit message <input id="message" maxlength="200"></label>
+      <button id="commit" disabled>Commit release files</button>
+      <label>Remote <input id="remote" value="origin"></label><label>Branch <input id="branch" value="main"></label>
+      <button id="push">Push reviewed app releases</button>
+      <h2>Restore prior content</h2>
+      <label>Commit hash <input id="revision-source"></label><button id="restore">Load for review</button>
+    </section>
+  </main>
+</body>
+</html>

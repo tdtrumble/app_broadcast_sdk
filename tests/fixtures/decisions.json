@@ -1,0 +1,301 @@
+{
+  "manifest": {
+    "protocol": 1,
+    "appId": "mewjong",
+    "keyId": "fixture",
+    "sequence": 1,
+    "issuedAt": "2030-01-01T00:00:00.000Z",
+    "expiresAt": "2030-01-20T00:00:00.000Z"
+  },
+  "notice": {
+    "id": "sample",
+    "revision": 1,
+    "title": "Fixture only",
+    "body": "Example message used in tests."
+  },
+  "context": {
+    "now": "2030-01-10T00:00:00.000Z",
+    "platform": "windows",
+    "version": "1.10",
+    "event": "startup",
+    "session": "fixture-session",
+    "presentations": [
+      "modal",
+      "banner"
+    ],
+    "actions": [
+      "navigate"
+    ]
+  },
+  "cases": [
+    {
+      "name": "schedule-start",
+      "notice": {
+        "startAt": "2030-01-10T00:00:00.000Z"
+      },
+      "expected": null
+    },
+    {
+      "name": "schedule-end",
+      "notice": {
+        "endAt": "2030-01-10T00:00:00.000Z"
+      },
+      "expected": "schedule"
+    },
+    {
+      "name": "version-numeric",
+      "notice": {
+        "minVersion": "1.9",
+        "maxVersion": "1.10.0"
+      },
+      "expected": null
+    },
+    {
+      "name": "version-high",
+      "notice": {
+        "maxVersion": "1.9"
+      },
+      "expected": "version"
+    },
+    {
+      "name": "platform-skip",
+      "notice": {
+        "platforms": [
+          "android"
+        ]
+      },
+      "expected": "platform"
+    },
+    {
+      "name": "disabled",
+      "notice": {
+        "enabled": false
+      },
+      "expected": "disabled"
+    },
+    {
+      "name": "unknown-behavior",
+      "notice": {
+        "presentation": "future"
+      },
+      "expected": "unsupported"
+    },
+    {
+      "name": "unknown-required-condition",
+      "notice": {
+        "conditions": {
+          "future": true
+        }
+      },
+      "expected": "conditions"
+    },
+    {
+      "name": "missing-local-context",
+      "notice": {
+        "conditions": {
+          "minLaunchCount": 0
+        }
+      },
+      "expected": "conditions"
+    },
+    {
+      "name": "local-condition",
+      "notice": {
+        "conditions": {
+          "minLaunchCount": 3,
+          "minInstallDays": 2,
+          "features": {
+            "foo": false
+          }
+        }
+      },
+      "expected": null,
+      "history": {},
+      "context": {
+        "launchCount": 3,
+        "installedAt": "2030-01-08T00:00:00.000Z",
+        "features": {
+          "foo": false
+        }
+      }
+    },
+    {
+      "name": "wrong-event",
+      "notice": {},
+      "expected": "trigger",
+      "history": {},
+      "context": {
+        "event": "resume"
+      }
+    },
+    {
+      "name": "named-event",
+      "notice": {
+        "trigger": "event:sample"
+      },
+      "expected": null,
+      "history": {},
+      "context": {
+        "event": "event:sample"
+      }
+    },
+    {
+      "name": "action-capability",
+      "notice": {
+        "action": {
+          "type": "store",
+          "target": "item"
+        }
+      },
+      "expected": "unsupported"
+    },
+    {
+      "name": "installation",
+      "notice": {},
+      "expected": "frequency",
+      "history": {
+        "sample:1": {
+          "at": 1894233599999
+        }
+      }
+    },
+    {
+      "name": "revision-reset",
+      "notice": {
+        "revision": 2
+      },
+      "expected": null,
+      "history": {
+        "sample:1": {
+          "at": 1894233599999,
+          "dismissed": true
+        }
+      }
+    },
+    {
+      "name": "session",
+      "notice": {
+        "frequency": "session"
+      },
+      "expected": "frequency",
+      "history": {
+        "sample:1": {
+          "at": 1894233599999,
+          "session": "fixture-session"
+        }
+      }
+    },
+    {
+      "name": "new-session",
+      "notice": {
+        "frequency": "session"
+      },
+      "expected": null,
+      "history": {
+        "sample:1": {
+          "at": 1894233599999,
+          "session": "old"
+        }
+      }
+    },
+    {
+      "name": "daily-edge",
+      "notice": {
+        "frequency": "daily"
+      },
+      "expected": null,
+      "history": {
+        "sample:1": {
+          "at": 1894147200000
+        }
+      }
+    },
+    {
+      "name": "daily-before",
+      "notice": {
+        "frequency": "daily"
+      },
+      "expected": "frequency",
+      "history": {
+        "sample:1": {
+          "at": 1894147200001
+        }
+      }
+    },
+    {
+      "name": "weekly-edge",
+      "notice": {
+        "frequency": "weekly"
+      },
+      "expected": null,
+      "history": {
+        "sample:1": {
+          "at": 1893628800000
+        }
+      }
+    },
+    {
+      "name": "weekly-before",
+      "notice": {
+        "frequency": "weekly"
+      },
+      "expected": "frequency",
+      "history": {
+        "sample:1": {
+          "at": 1893628800001
+        }
+      }
+    },
+    {
+      "name": "always",
+      "notice": {
+        "frequency": "always"
+      },
+      "expected": null,
+      "history": {
+        "sample:1": {
+          "at": 1894233599999
+        }
+      }
+    },
+    {
+      "name": "dismissal",
+      "notice": {
+        "frequency": "untilDismissed"
+      },
+      "expected": "dismissed",
+      "history": {
+        "sample:1": {
+          "dismissed": true
+        }
+      }
+    },
+    {
+      "name": "startup-cap",
+      "notice": {},
+      "expected": "startup-cap",
+      "history": {
+        "$startup:fixture-session": true
+      }
+    },
+    {
+      "name": "pending-claim",
+      "notice": {},
+      "expected": "claimed",
+      "history": {},
+      "context": {},
+      "busy": [
+        "sample:1"
+      ]
+    },
+    {
+      "name": "release-end",
+      "notice": {},
+      "expected": "release-window",
+      "history": {},
+      "context": {
+        "now": "2030-01-20T00:00:00.000Z"
+      }
+    }
+  ]
+}

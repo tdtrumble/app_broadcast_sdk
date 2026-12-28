@@ -1,0 +1,17 @@
+{
+  "name": "com.appbroadcast.client",
+  "version": "0.1.0",
+  "displayName": "App Broadcast",
+  "description": "Signed local-first broadcast client.",
+  "unity": "6000.3",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "samples": [
+    {
+      "displayName": "Lifecycle integration",
+      "description": "Report startup and resume events and render in app code.",
+      "path": "Samples~/Lifecycle"
+    }
+  ]
+}
